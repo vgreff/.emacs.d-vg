@@ -14,7 +14,8 @@ ln -s .emacs.d-vg .emacs.d
 
 for i in ~/.emacs.d/root/.[0-z]* ~/.emacs.d/root/bin
 do
-	echo linking $i `basename $i` 
+	echo linking $i `basename $i`
+    rm -f `basename $i`
 	ln -s $i `basename $i` 
 done
 

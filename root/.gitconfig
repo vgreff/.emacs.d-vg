@@ -11,6 +11,8 @@
 [core]
 	whitespace = trailing-space,space-before-tab
 	editor = code --wait
+	symlinks = true
+	autocrlf = input
 
 [diff]
 	renames = copies
