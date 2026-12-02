@@ -174,3 +174,14 @@ fi
 if [ -e ~/.tokens/.tokens.sh ]; then
     . ~/.tokens/.tokens.sh
 fi
+export MSYS=winsymlinks:nativestrict
+
+# A shell started before a winget install keeps its old PATH; Windows only updates new processes.
+case "$(uname -s)" in
+    MINGW*|MSYS*)
+        for d in "/c/Program Files/WinGet/Links" "$HOME/AppData/Local/Microsoft/WinGet/Links"; do
+            [ -d "$d" ] && case ":$PATH:" in *":$d:"*) ;; *) PATH="$PATH:$d" ;; esac
+        done
+        export PATH
+        ;;
+esac
